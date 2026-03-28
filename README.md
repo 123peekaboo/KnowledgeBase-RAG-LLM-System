@@ -90,7 +90,7 @@ KnowledgeBase-RAG-LLM-System/
 
 ## 🚀 快速运行
 ### 1) 启动知识库上传服务
-> streamlit run app_upload.py
+> streamlit run app_file_uploader.py
 
 - 打开页面后上传 .txt 文件即可写入向量库。
 

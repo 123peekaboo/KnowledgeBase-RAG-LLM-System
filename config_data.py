@@ -1,5 +1,5 @@
 
-md5_path = "./md5.text"
+md5_path = "./md5.txt"
 
 # Chroma
 collection_name="rag"
@@ -17,7 +17,8 @@ similarity_threshold =1     # 检索返回匹配的文档数量
 
 embedding_model_name="text-embedding-v4"
 chat_model_name="qwen3-max"
-
+# 添加 API Key（可选，不推荐但可用）
+DASHSCOPE_API_KEY = "sk-fee3a8ff32f74bcb999b1aae95e4def3"
 #
 session_config = {
     "configurable": {

@@ -47,12 +47,31 @@ class KnowledgeBaseService(object):
     def __init__(self):
         # 如果文件夹不存在则创建，如果存在则跳过
         os.makedirs(config.persist_directory,exist_ok=True)
+        # 获取 API Key
+        api_key = os.getenv("DASHSCOPE_API_KEY")
+        if not api_key:
+            # 如果环境变量不存在，尝试从配置文件获取（可选）
+            if hasattr(config, 'DASHSCOPE_API_KEY'):
+                api_key = config.DASHSCOPE_API_KEY
+            else:
+                raise ValueError(
+                    "❌ 未找到 DASHSCOPE_API_KEY！\n"
+                    "请设置环境变量或在项目根目录创建 .env 文件\n"
+                    "或直接在 config_data.py 中添加 DASHSCOPE_API_KEY"
+                )
+        
+        # 创建 embedding 实例，显式传递 API Key
+        self.embeddings = DashScopeEmbeddings(
+            model="text-embedding-v4",
+            dashscope_api_key="sk-fee3a8ff32f74bcb999b1aae95e4def3"  # 显式传递 API Key
+        )
 
-        self.chroma=Chroma(          # 向量存储的示例 Chroma向量库对象
+        self.chroma = Chroma(          # 向量存储的示例 Chroma向量库对象
             collection_name=config.collection_name,      #数据库表名
-            embedding_function=DashScopeEmbeddings(model="text-embedding-v4"),
+            embedding_function=self.embeddings,          # 使用已初始化的 embeddings
             persist_directory=config.persist_directory,   #数据库本地存储文件夹
         )      # 向量存储的实例，Chroma向量库对象
+
         self.spliter=RecursiveCharacterTextSplitter(  # 文本分割器的对象
             chunk_size=config.chunk_size,             # 分割后的文本段最大长度
             chunk_overlap=config.chunk_overlap,       # 连续文本段之间的字符重叠数量
